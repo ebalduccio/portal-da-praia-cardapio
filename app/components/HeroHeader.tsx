@@ -26,12 +26,30 @@ export function HeroHeader({ isDarkMode, onToggleTheme, specials }: HeroHeaderPr
 
       <button
         onClick={onToggleTheme}
-        className={`absolute right-4 top-4 shrink-0 rounded-full p-3 shadow-lg transition-all hover:scale-110 active:scale-95 ${
-          isDarkMode ? "bg-slate-700 text-yellow-300" : "bg-white/90 text-sky-900"
+        className={`absolute right-4 top-4 flex items-center gap-3 rounded-full border-2 px-4 py-3 text-left text-[0.65rem] font-semibold uppercase tracking-[0.15em] shadow-xl transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 active:scale-95 ${
+          isDarkMode
+            ? "border-yellow-300/80 bg-slate-800/80 text-yellow-100 focus-visible:ring-yellow-400/40 focus-visible:ring-offset-slate-900"
+            : "border-sky-500/80 bg-white text-sky-900 focus-visible:ring-sky-400/40 focus-visible:ring-offset-white"
         }`}
-        aria-label="Alternar tema"
+        aria-label="Aperte para mudar o tema do site"
       >
-        {isDarkMode ? "🌙" : "☀️"}
+        <div className="flex flex-col leading-tight text-[0.55rem]">
+          <span
+            className={`tracking-[0.35em] ${
+              isDarkMode ? "text-yellow-200/70" : "text-sky-400/90"
+            }`}
+          >
+            APERTE PARA
+          </span>
+          <span>MUDAR TEMA</span>
+        </div>
+        <div
+          className={`rounded-full px-3 py-1 text-[0.6rem] tracking-[0.2em] ${
+            isDarkMode ? "bg-yellow-200/20 text-yellow-100" : "bg-sky-100 text-sky-900"
+          }`}
+        >
+          {isDarkMode ? "Modo claro" : "Modo escuro"}
+        </div>
       </button>
 
       <div className="relative flex flex-col items-center gap-6 text-center">
